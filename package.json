@@ -1,0 +1,20 @@
+{
+  "name": "angular-shell", "version": "0.1.0", "private": true,
+  "scripts": {
+    "start": "ng serve --host 127.0.0.1 --port 4200",
+    "build": "ng build",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test:e2e": "playwright test"
+  },
+  "engines": {"node": ">=22.22.3"},
+  "dependencies": {
+    "@angular/common": "22.3.3", "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3", "@angular/platform-browser": "22.3.3", "@angular/router": "22.3.3",
+    "@bivas03/react-ui": "file:vendor/bivas03-react-ui-0.1.0.tgz",
+    "react": "19.3.1", "react-dom": "19.3.1", "rxjs": "^7.8.2", "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.1", "@angular/cli": "22.3.1", "@angular/compiler-cli": "22.3.3",
+    "@playwright/test": "^1.57.0", "typescript": "~6.0.0"
+  }
+}
