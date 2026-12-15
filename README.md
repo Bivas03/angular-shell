@@ -21,20 +21,20 @@ Open http://127.0.0.1:4200. Use **React feature**, increment the counter, and wa
 - React styles are contained in a shadow root. React and React DOM are explicit dependencies of the shell.
 - This is build-time package integration. Deploying a new React package does not update the shell until its dependency is upgraded and the shell is rebuilt and redeployed.
 
-## Initial package / npm release
+## React package
 
-The initial build uses `vendor/bivas03-react-ui-0.1.0.tgz`, a real npm archive built from the companion React repository. It is committed so a fresh clone and CI work before the first npm publication. No sibling checkout is required.
+The shell installs the public npm package [`@bivas03/react-ui`](https://www.npmjs.com/package/@bivas03/react-ui), pinned to version `0.1.0`. A fresh clone only needs `npm ci`; no sibling checkout or npm login is required.
 
-The name `@bivas03/react-ui` is provisional until npm account ownership is verified. Once the package has been published, replace the archive dependency:
+To adopt a later release, install its explicit version, test, and redeploy the shell:
 
 ```sh
 npm install --save-exact @bivas03/react-ui@0.1.0
 npm run build
 ```
 
-Commit package.json and package-lock.json. After switching, the vendor archive can be removed. If your npm scope differs, update the package name, the wrapper import, the displayed package name in `src/app/home.ts`, and these instructions. Public npm installs need no token.
+Commit both package.json and package-lock.json after upgrading.
 
-For later upgrades, install the new explicit version, test, and redeploy the shell. To test locally without npm publishing, copy a newly packed archive into `vendor/` and install it using `npm install ./vendor/<filename>.tgz`.
+For local verification before publishing a new release, run `npm pack` in the React repository and install its generated `.tgz` using `npm install <path-to-archive>`. This installs a snapshot; it does not watch the React source. Restore the registry dependency and lockfile before committing the shell.
 
 ## Validation
 
